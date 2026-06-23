@@ -36,14 +36,14 @@ SD card chip select is on **D8**.
 
 Demo modes are enabled via `#define` flags at the top of `loop()` in the sketch:
 
-| Flag                   | Default | Description                                      |
-|------------------------|---------|--------------------------------------------------|
-| `DEMO_FULL_REFRESH`    | on      | Full screen refresh with sample image            |
-| `DEMO_FAST_REFRESH`    | on      | Fast (~1.5s) refresh with sample image           |
-| `DEMO_GRAY`            | off     | 4-gray test pattern (four horizontal gray bands) |
-| `DEMO_PARTIAL_LETTERS` | on      | Partial refresh spelling out "CFAP"              |
-| `DEMO_CLEAR_WHITE`     | off     | Clear display to white                           |
-| `DEMO_CLEAR_BLACK`     | off     | Clear display to black                           |
+| Flag                   | Description                                      |
+|------------------------|--------------------------------------------------|
+| `DEMO_FULL_REFRESH`    | Full screen refresh with sample image            |
+| `DEMO_FAST_REFRESH`    | Fast (~1.5s) refresh with sample image           |
+| `DEMO_GRAY`            | 4-gray test pattern (four horizontal gray bands) |
+| `DEMO_PARTIAL_LETTERS` | Partial refresh spelling out "CFAP"              |
+| `DEMO_CLEAR_WHITE`     | Clear display to white                           |
+| `DEMO_CLEAR_BLACK`     | Clear display to black                           |
 
 The sketch runs each enabled demo once and then halts.
 
