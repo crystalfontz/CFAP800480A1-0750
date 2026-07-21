@@ -601,7 +601,7 @@ void setup(void)
 //=============================================================================
 #define DEMO_FULL_REFRESH 1    // Full screen refresh demo
 #define DEMO_FAST_REFRESH 1    // Fast refresh demo (~1.5s)
-#define DEMO_GRAY 0            // 4-gray test pattern (4 bands: white/gray2/gray1/black)
+#define DEMO_GRAY 1            // 4-gray test pattern (4 bands: white/gray2/gray1/black)
 #define DEMO_PARTIAL_LETTERS 1 // Partial refresh with CFAP letters
 #define DEMO_CLEAR_WHITE 0     // Clear to white
 #define DEMO_CLEAR_BLACK 0     // Clear to black
@@ -621,6 +621,7 @@ void loop()
 
   Serial.println("Fast refresh demo - showing image");
   initFast();
+  setBaseMapWhite();
   showImageFast(Mono_1BPP);
   delay(DELAY_TIME);
   enterDeepSleep();
@@ -644,9 +645,8 @@ void loop()
 // inside initPartialMode() preserves frame RAM, so we skip initEPD() and
 // setBaseMapWhite() to avoid wiping the displayed image.
 // If running standalone (no full refresh), set up a white basemap first.
-  initEPD();
+  initEPD();  
   setBaseMapWhite();
-
   initPartialMode();
 
   // x positions must be multiples of 8.
@@ -679,6 +679,9 @@ void loop()
 
 #if DEMO_GRAY
   Serial.println("4-gray test pattern");
+  initEPD();
+  clearScreen();
+  delay(1000);
   initGray();
   clearScreenGray();
   delay(DELAY_TIME);
